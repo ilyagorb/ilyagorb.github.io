@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ilya Gorbunov</title>
+<meta name="description" content="Ilya Gorbunov: EngD candidate at the University of Twente, working on machine learning that estimates the accuracy of Dutch underground utility records (KLIC). Tools, experience and publications.">
+<meta name="theme-color" content="#0a0e13">
+<meta property="og:title" content="Ilya Gorbunov">
+<meta property="og:description" content="Machine learning for underground infrastructure records, and the tools around it.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+<link rel="modulepreload" href="js/main.js">
+<script type="importmap">{ "imports": { "fflate": "./vendor/pmtiles/fflate.mjs" } }</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#cv">Skip to the CV</a>
+
+
+<div id="map" aria-hidden="true"></div>
+<canvas id="gpr-overlay" aria-hidden="true"></canvas>
+<canvas id="flock" aria-hidden="true"></canvas>
+<canvas id="pigeons" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="mono brand" href="#top">IG</a>
+  <nav>
+    <a class="icon-link" href="https://www.linkedin.com/in/ilya-gorb" rel="me" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg></a>
+    <a class="icon-link" href="https://github.com/ilyagorb" rel="me" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg></a>
+  </nav>
+</header>
+
+<p class="rd mono" data-rd aria-hidden="true">RD  x —  y —</p>
+
+<!-- Top-centre section title, updated for each part of the page -->
+<div class="section-title" data-section-title aria-hidden="true">
+  <p class="kicker mono"></p>
+  <h2></h2>
+</div>
+
+<!-- The trail: everything on the page in scroll order, beside the scrollbar, with where you are and
+     what comes next. Each entry scrolls there. -->
+<nav class="trail" aria-label="On this page" data-trail>
+  <p class="trail-title mono">On this page</p>
+  <ol>
+    <li data-to="dig"><a href="#top"><b>Tools I build</b><span class="when mono">now</span></a></li>
+    <li data-to="problem"><a href="#top"><b>EngD: KLIC accuracy</b><span class="when mono">2026–</span></a>
+      <span class="beats mono" aria-hidden="true"><i data-beat="problem">problem</i><i data-beat="evidence">evidence</i><i data-beat="model">model</i></span></li>
+    <li data-to="education"><a href="#top"><b>Education</b><span class="when mono">UT</span></a></li>
+    <li data-to="brittany"><a href="#top"><b>MSc thesis</b><span class="when mono">2024</span></a></li>
+    <li data-to="philippines"><a href="#top"><b>Typhoons and rice</b><span class="when mono">2024</span></a></li>
+    <li data-to="cv"><a href="#cv"><b>CV</b><span class="when mono">all</span></a></li>
+  </ol>
+  <button type="button" class="next mono" data-next>Next · <b>my EngD, in three steps</b> ↓</button>
+</nav>
+<button type="button" class="back" data-back hidden>↺ Back to the story</button>
+<button type="button" class="arrow mono" data-arrow hidden aria-label="Back to the story"><i>➜</i></button>
+<div class="ctx-menu" id="ctx-menu" role="menu" hidden>
+  <button type="button" role="menuitem" data-spawn-pigeon>Spawn pigeon</button>
+</div>
+
+<!-- Who I am, opened by clicking the figure beside the dig site -->
+<section class="about dialogue" id="about" hidden aria-label="About Ilya">
+  <button type="button" class="close" aria-label="Close">×</button>
+  <p class="kicker mono"><span class="speaker">Ilya</span> · Hi, I'm Ilya</p>
+  <p>I'm an EngD candidate in the Civil Engineering (Construction Management and Engineering) department at the University of Twente, working on a machine learning model that estimates the accuracy of Dutch underground infrastructure records (KLIC).</p>
+  <p>Previously, I worked as a GIS specialist in the pipelines department at Bilfinger Engineering, where I also took on engineering tasks. Before that, I completed my MSc in Spatial Engineering at ITC and my BSc in Civil Engineering here at Twente.</p>
+  <p class="links">
+    <a class="icon-link" href="https://www.linkedin.com/in/ilya-gorb" rel="me" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg></a>
+    <a class="icon-link" href="https://github.com/ilyagorb" rel="me" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg></a>
+  </p>
+</section>
+
+<main id="top">
+
+<!-- Section 1 · the dig site: a KLIC melding on the UT campus, with the GPR cart on it -->
+<section class="step dig" data-step="dig">
+  <div class="intro">
+    <p class="kicker mono">University of Twente campus · 52.2379° N, 6.8584° E</p>
+    <h1>Ilya Gorbunov</h1>
+    <p class="lead">EngD candidate at the University of Twente. I work on a model that estimates the locational accuracy of the Dutch underground utility records (KLIC).</p>
+    <p class="hint mono">hover a cable · drag the radar · click the figure · drag to look around</p>
+  </div>
+  <!-- The two tools, scrolling upward in lockstep with the intro header -->
+  <aside class="rail" aria-labelledby="rail-title">
+    <p class="rail-title mono" id="rail-title">Tools I build</p>
+    <a class="rail-tool" data-tool="klic" href="https://ilyagorb.github.io/openklic/">
+      <svg class="klic-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="0.5" y="0.5" width="31" height="31" rx="7" fill="#fff" stroke="#d0d7de"/><circle cx="10" cy="19.6" r="5.4" fill="#ea580c"/><g fill="none" stroke-width="3.2" stroke-linecap="round"><path d="M21.6 15.2 26.6 24" stroke="#c80000"/><path d="M19.2 17.2 26.2 8.4" stroke="#00ff00"/><path d="M18.8 8v16" stroke="#ffd750"/></g></svg>
+      <span class="klic-word">Open<b>KLIC</b></span>
+      <p>Open and convert a KLIC delivery in your browser — inspect what's in it and export to GIS or CAD. <span class="go klic-go">Open OpenKLIC →</span></p>
+    </a>
+    <a class="rail-tool" data-tool="gpr" href="https://ilyagorb.github.io/gpro/">
+      <svg class="gpro-logo" data-gpro-logo role="img" aria-label="GPRo"></svg>
+      <p>Process ground-penetrating radar in your browser, from raw lines to mapped utilities. <span class="go">Open GPRo →</span></p>
+    </a>
+  </aside>
+</section>
+
+<!-- The EngD in three beats, in the same scene: Ilya explains each beat in a speech bubble -->
+<section class="step beat engd-beat" data-step="problem">
+  <div class="card dialogue" role="region" aria-label="Ilya explains the problem">
+    <p class="kicker mono"><span class="speaker">Ilya</span> · EngD · 1 of 3 · the problem</p>
+    <p>A KLIC delivery shows where cables and pipes are registered. It does not show how closely those positions match the ground, so it's hard to know which records to trust.</p>
+  </div>
+</section>
+
+<section class="step beat engd-beat" data-step="evidence">
+  <div class="card dialogue" role="region" aria-label="Ilya explains the evidence">
+    <p class="kicker mono"><span class="speaker">Ilya</span> · EngD · 2 of 3 · the evidence</p>
+    <p>Trial trenches are routinely dug to find the real locations of utilities. Matching the utility objects found in them to their KLIC records allows us to build a dataset.</p>
+    <table class="rows mono" aria-label="Example data points">
+      <tr><th>record</th><th>measured</th></tr>
+      <tr><td><i style="--c:#c80000"></i>electricity</td><td>0.4 m</td></tr>
+      <tr><td><i style="--c:#0000ff"></i>water</td><td>1.5 m</td></tr>
+      <tr><td><i style="--c:#00ff00"></i>telecom</td><td>3.0 m</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="step beat engd-beat" data-step="model">
+  <div class="card dialogue" role="region" aria-label="Ilya explains the model">
+    <p class="kicker mono"><span class="speaker">Ilya</span> · EngD · 3 of 3 · the model</p>
+    <p>With a dataset, a model can be trained that estimates the deviation of records nobody dug up, and say how sure it is:</p>
+    <ul class="traffic mono">
+      <li><i style="--c:#3ecf6e"></i><b>green</b> {&lt; 1 m} — within 1 m</li>
+      <li><i style="--c:#ef4444"></i><b>red</b> {&gt; 1 m} — more than 1 m</li>
+      <li><i style="--c:#f59e0b"></i><b>orange</b> {&lt; 1 m, &gt; 1 m} — uncertain</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Where I studied: the University of Twente campus, with the two buildings -->
+<section class="step beat" data-step="education">
+  <div class="card edu-card">
+    <p class="kicker mono">Education · University of Twente</p>
+    <p>Both of my degrees were on this campus: a BSc in Civil Engineering and an MSc in Spatial Engineering at ITC.</p>
+    <p>Keep scrolling to find out what I did for my MSc thesis and my internship with the Red Cross.</p>
+  </div>
+</section>
+
+<!-- 4 · Brittany (Master's thesis, real BreizhCrops parcels on the map) -->
+<section class="step" data-step="brittany">
+  <div class="card brittany-card" data-brittany-demo>
+    <p class="kicker mono">Master's thesis · Brittany · 2024</p>
+    <p>For my MSc thesis, I worked on crop type mapping — using satellite time series to classify which crop is grown on each agricultural parcel. I explored whether these models can be trained to perform better on small parcels without hurting accuracy on large ones.</p>
+
+    <div class="seg seg-lens" role="radiogroup" aria-label="Model comparison">
+      <button type="button" role="radio" aria-checked="true" data-method="baseline">Baseline</button>
+      <button type="button" role="radio" aria-checked="false" data-method="standard">Best standard</button>
+      <button type="button" role="radio" aria-checked="false" data-method="ours">Our method</button>
+    </div>
+
+    <div class="bars">
+      <div class="bar-row"><span>Small (&le; 0.62 ha)</span><div class="bar-track"><div class="bar-fill" style="--c:#f59e0b;width:37.3%" data-f1-small></div></div><span data-f1-small-v>37.3%</span></div>
+      <div class="bar-row"><span>Large (&gt; 0.62 ha)</span><div class="bar-track"><div class="bar-fill" style="--c:#3ecf6e;width:58.9%" data-f1-large></div></div><span data-f1-large-v>58.9%</span></div>
+    </div>
+    <div class="brittany-summary mono">
+      <span>Overall <b data-overall-score>55.6%</b></span>
+      <span class="mfd-badge">Gap <b data-gap-v>&minus;21.6%</b></span>
+    </div>
+
+    <p class="brittany-takeaway" data-takeaway>Trained straight on the raw data, where common crops dominate — small parcels lag behind large ones by more than 21 points.</p>
+
+    <p class="note mono parcel-readout" data-parcel-readout>hover a field on the map · red = missed</p>
+    <p class="cite"><a href="https://doi.org/10.1016/j.jag.2025.104672">Optimizing crop type mapping for fairness</a> <span class="mono">· 2025</span></p>
+  </div>
+</section>
+
+<!-- 5 · Philippines (Red Cross 510 internship) -->
+<section class="step" data-step="philippines">
+  <div class="card ph-card" data-philippines-demo>
+    <p class="kicker mono">510 · Netherlands Red Cross · 2024</p>
+    <p>For my MSc internship with the Netherlands Red Cross (510), I contributed to a model that estimates how much rice a typhoon event destroys, so aid can be released before the damage is counted.</p>
+
+    <div class="ph-controls">
+      <div class="ph-group">
+        <span class="ph-label mono">Typhoon track</span>
+        <div class="seg seg-ph" role="radiogroup" aria-label="Typhoon track">
+          <button type="button" role="radio" aria-checked="false" data-track="north">Northern</button>
+          <button type="button" role="radio" aria-checked="true" data-track="central">Central</button>
+          <button type="button" role="radio" aria-checked="false" data-track="south">Southern</button>
+        </div>
+      </div>
+      <div class="ph-group">
+        <span class="ph-label mono">Early-aid trigger</span>
+        <div class="seg seg-ph" role="radiogroup" aria-label="Early-aid trigger threshold">
+          <button type="button" role="radio" aria-checked="false" data-threshold="15">15% loss</button>
+          <button type="button" role="radio" aria-checked="true" data-threshold="30">30% loss</button>
+          <button type="button" role="radio" aria-checked="false" data-threshold="45">45% loss</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ph-summary mono">
+      <span class="ph-badge"><b data-ph-triggered>0 areas triggered</b></span>
+      <span data-ph-area>~0 ha at risk</span>
+    </div>
+
+    <p class="note mono ph-readout" data-ph-readout>hover a region on the map</p>
+    <p class="cite"><a href="https://ssrn.com/abstract=6797886">Predicting Rice Loss from Tropical Cyclones Using Machine Learning to Support Anticipatory Action in the Philippines</a> <span class="mono">· preprint, 2026</span></p>
+  </div>
+</section>
+
+<!-- 6 · Zoom out to the world right before entering the CV -->
+<section class="step globe-zoom" data-step="globe" aria-hidden="true"></section>
+
+</main>
+
+<section id="cv" class="cv">
+  <div class="cv-inner">
+    <p class="cv-running mono" aria-hidden="true">Curriculum Vitae</p>
+    <h2>Ilya Gorbunov</h2>
+    <p class="lead">EngD candidate at the University of Twente's Civil Engineering (Construction Management and Engineering) department. Aiming to develop a machine learning model that estimates the accuracy of Dutch underground infrastructure records (KLIC). Previously worked as a GIS specialist at Bilfinger Engineering's pipelines department, where I also took on engineering tasks.</p>
+
+    <h3 data-perch>Experience</h3>
+    <dl class="entries">
+      <dt><span>EngD in Civil Engineering (Construction Management and Engineering) — ZoARG 2.0</span><span class="mono">Mar 2026 – Present</span></dt>
+      <dd class="entry-sub">University of Twente · Enschede</dd>
+      <dd>Working on using machine learning to estimate the accuracy of Dutch underground infrastructure records (KLIC).</dd>
+
+      <dt><span>Geographic Information System Specialist</span><span class="mono">Sep 2025 – Feb 2026</span></dt>
+      <dd class="entry-sub">Bilfinger Engineering · Pipelines Department · Hengelo</dd>
+      <dd>GIS specialist at the pipelines department; also took on engineering and drawing tasks. Projects worked on include: Gasunie hydrogen network (Groningen and Zeeland); district heating network in Vlissingen; TenneT network expansion in North Holland.</dd>
+
+      <dt data-perch><span>Scientific Researcher (Internship)</span><span class="mono">Jun – Aug 2024</span></dt>
+      <dd class="entry-sub">510 — An Initiative of the Netherlands Red Cross · The Hague</dd>
+      <dd>Implemented a predictive machine learning model to estimate rice crop loss due to typhoons in the Philippines, and authored a scientific paper detailing the model and its results.</dd>
+
+      <dt><span>LCA Analyst (Internship)</span><span class="mono">Mar – Jun 2022</span></dt>
+      <dd class="entry-sub">Forest Living · Wapenveld</dd>
+      <dd>Civil Engineering bachelor thesis assignment. LCA analysis on innovative sustainable housing following EN 15978 and ISO 14040.</dd>
+    </dl>
+
+    <h3 data-perch>Education</h3>
+    <dl class="entries">
+      <dt><span>MSc Spatial Engineering</span><span class="mono">Sep 2022 – Oct 2024</span></dt>
+      <dd class="entry-sub">Faculty of Geo-Information Science and Earth Observation (ITC), University of Twente · Enschede</dd>
+      <dd>Thesis on developing and comparing methods that optimize crop type mapping for fairness using a deep learning transformer architecture. Delivered a highlighted presentation on my thesis research at the EGU 2024 Scientific Conference ("Artificial Intelligence in Geosciences: Applications, Innovative Approaches, and New Frontiers").</dd>
+
+      <dt><span>BSc Civil Engineering</span><span class="mono">2019 – 2022</span></dt>
+      <dd class="entry-sub">University of Twente · Enschede</dd>
+      <dd>Minors in Programming in Engineering (Python &amp; C++) and TRIZ (systematic innovative problem solving).</dd>
+    </dl>
+
+    <h3 data-perch>Publications</h3>
+    <ol class="pubs">
+      <li>Gorbunov, I., Gevaert, C. M., &amp; Belgiu, M. (2025). Optimizing crop type mapping for fairness. <em>International Journal of Applied Earth Observation and Geoinformation</em>, 142, 104672. <a href="https://doi.org/10.1016/j.jag.2025.104672">doi:10.1016/j.jag.2025.104672</a></li>
+      <li>Gorbunov, I., van Brussel, M., Asilo, S., Teklasadik, A., Riquet, D., Quilang, E. J. P., &amp; van den Homberg, M. (2026). Predicting rice loss from tropical cyclones using machine learning to support anticipatory action in the Philippines. SSRN preprint. <a href="https://ssrn.com/abstract=6797886">ssrn.com/abstract=6797886</a></li>
+    </ol>
+
+    <h3 data-perch>Tools</h3>
+    <ul class="plain cv-tools">
+      <li><a href="https://ilyagorb.github.io/gpro/">GPRo</a> — ground-penetrating radar processing in the browser.</li>
+      <li><a href="https://ilyagorb.github.io/openklic/">OpenKLIC</a> — a KLIC delivery viewer and converter in the browser.</li>
+    </ul>
+
+    <h3>Languages</h3>
+    <ul class="lang-list" aria-label="Languages">
+      <li>English</li>
+      <li>Dutch</li>
+      <li>Spanish</li>
+      <li>Russian</li>
+    </ul>
+
+    <p class="cv-updated mono">Last updated <time datetime="2026-11-28">28 November 2026</time></p>
+  </div>
+</section>
+</body>
+</html>

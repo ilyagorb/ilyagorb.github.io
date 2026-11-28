@@ -1,0 +1,94 @@
+{
+ "frame": [
+  50,
+  44
+ ],
+ "feet": [
+  24,
+  37
+ ],
+ "keys": {
+  "o": "#1d1f24",
+  "h": "#8f96a3",
+  "b": "#a1a8b4",
+  "s": "#7c8391",
+  "w": "#b4bbc6",
+  "x": "#23262c",
+  "p": "#5b616c",
+  "t": "#7f8693",
+  "y": "#26292f",
+  "g": "#4f9b80",
+  "v": "#8b62a8",
+  "e": "#f08a2c",
+  "c": "#eceae4",
+  "k": "#2d2a2c",
+  "l": "#d5616f"
+ },
+ "anims": {
+  "stand": {
+   "row": 0,
+   "frames": 2,
+   "ms": 400
+  },
+  "look": {
+   "row": 1,
+   "frames": 4,
+   "ms": 260
+  },
+  "walk": {
+   "row": 2,
+   "frames": 6,
+   "ms": 90
+  },
+  "peck": {
+   "row": 3,
+   "frames": 4,
+   "ms": 90
+  },
+  "preen": {
+   "row": 4,
+   "frames": 6,
+   "ms": 135
+  },
+  "bow": {
+   "row": 5,
+   "frames": 6,
+   "ms": 125
+  },
+  "strut": {
+   "row": 6,
+   "frames": 6,
+   "ms": 108
+  },
+  "jab": {
+   "row": 7,
+   "frames": 4,
+   "ms": 70
+  },
+  "takeoff": {
+   "row": 8,
+   "frames": 5,
+   "ms": 60
+  },
+  "fly": {
+   "row": 9,
+   "frames": 8,
+   "ms": 40
+  },
+  "glide": {
+   "row": 10,
+   "frames": 2,
+   "ms": 180
+  },
+  "land": {
+   "row": 11,
+   "frames": 6,
+   "ms": 65
+  },
+  "loaf": {
+   "row": 12,
+   "frames": 6,
+   "ms": 340
+  }
+ }
+}
